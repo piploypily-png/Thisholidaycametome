@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-love gift box v8</title>
+<meta name="claude:search" content="A cute Christmas web page with a little gift box that you tap to open. Each box holds a real gift idea to give someone, from cosy sweaters, scarves and slippers to playful dream gifts like a car or a new phone, each shown with a real photo. Soft, relaxing Christmas music plays in the background, with twinkling lights and gently drifting snow. You can share what you got as a text message with a link, or make a tall story card to screenshot. It looks like a snowy pine-green night with a smiling wrapped present, in English and Thai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pine:#cfe4f5;--pine2:#eef6fc;--far:#174a38;--snow:#fffaf3;--red:#d7263d;--red2:#b01c31;--gold:#f5c04a;--pink:#f7a8b8;--ink:#22302a;--soft:#4f6578;--sky-ink:#22384d;
+--title:'Fredoka','Anuphan',system-ui,sans-serif;--text:'Nunito','Anuphan',system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--pine)}
+body{margin:0;background:var(--pine);color:var(--sky-ink);font:16px/1.55 var(--text);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:6px;position:relative;z-index:3}
+.brand{font:600 18px/1.2 var(--title);display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:26px}
+.lang{display:flex;background:rgba(34,56,77,.08);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;min-width:52px;min-height:40px;border-radius:999px;font-weight:700;font-size:15px}
+.lang button[aria-pressed=true]{background:var(--snow);color:var(--sky-ink)}
+
+.hero{position:relative;overflow:hidden;text-align:center;padding-bottom:120px;background:radial-gradient(ellipse 70% 55% at 50% 52%,var(--pine2),var(--pine) 70%)}
+h1{font:600 clamp(32px,6.4vw,52px)/1.05 var(--title);margin:18px auto 10px;max-width:16ch;position:relative;z-index:2}
+.sub{margin:0 auto;color:var(--soft);font-size:17px;position:relative;z-index:2}
+
+.snow{position:absolute;inset:0;pointer-events:none;z-index:1}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.95;box-shadow:0 0 0 1px rgba(120,160,200,.25);animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0)}25%{transform:translate(calc(var(--x) * .7),225px)}50%{transform:translate(calc(var(--x) * -.3),450px)}75%{transform:translate(calc(var(--x) * .9),675px)}100%{transform:translate(var(--x),900px)}}
+.snow i.soft{filter:blur(1.5px);opacity:.55!important}
+
+.trees{position:absolute;left:0;right:0;bottom:56px;width:100%;height:150px;z-index:0}
+.hill{position:absolute;left:-10%;right:-10%;bottom:-70px;height:150px;background:var(--snow);border-radius:50% 50% 0 0;z-index:1}
+
+.stage{position:relative;z-index:2;display:grid;place-items:center;min-height:min(430px,86vw);margin:16px auto 0;max-width:560px}
+.stage>*{grid-area:1/1}
+
+/* the gift box */
+.box{--w:#d7263d;--r:#f5c04a;--d:rgba(255,255,255,.16);position:relative;border:0;background:none;padding:0;width:min(250px,60vw);aspect-ratio:1/1.02;display:block;transition:opacity .5s,transform .5s}
+.box .shadow{position:absolute;left:4%;right:-6%;bottom:-16px;height:28px;border-radius:50%;background:rgba(0,0,0,.28)}
+.bob{position:absolute;inset:0;animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.box .shadow{animation:shrink 4.5s ease-in-out infinite}
+@keyframes shrink{50%{transform:scaleX(.88);opacity:.75}}
+.box.open .bob,.box.open .shadow,.box.shake .bob{animation:none}
+.body::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-130%);animation:sheen 7s ease-in-out 1.5s infinite;pointer-events:none}
+@keyframes sheen{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.body{position:absolute;left:0;right:0;bottom:0;height:72%;border-radius:16px;overflow:hidden;
+background:linear-gradient(90deg,transparent 43%,var(--r) 43% 57%,transparent 57%),radial-gradient(var(--d) 22%,transparent 24%) 0 0/34px 34px,var(--w);
+box-shadow:inset -22px 0 0 rgba(0,0,0,.13),inset 0 -10px 0 rgba(0,0,0,.08)}
+.face{position:absolute;left:0;right:0;top:40%;height:40px}
+.face i{position:absolute;top:0;width:24px;height:13px;border:5px solid rgba(40,12,18,.85);border-bottom:0;border-radius:24px 24px 0 0;transition:transform .3s}
+.face i:first-child{left:22%}.face i:nth-child(2){right:25%}
+.face em{position:absolute;top:18px;width:28px;height:14px;border-radius:50%;background:#ff8fa3;opacity:.75}
+.face em:nth-of-type(1){left:14%}.face em:nth-of-type(2){right:17%}
+.face b{position:absolute;left:50%;top:14px;width:16px;height:9px;margin-left:-8px;border:4px solid rgba(40,12,18,.85);border-top:0;border-radius:0 0 16px 16px}
+.lid{position:absolute;left:-6%;right:-6%;top:12%;height:20%;border-radius:12px;z-index:2;
+background:linear-gradient(90deg,transparent 43.5%,var(--r) 43.5% 56.5%,transparent 56.5%),var(--w);
+box-shadow:inset -22px 0 0 rgba(0,0,0,.1),0 8px 0 rgba(0,0,0,.16);transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+.bow{position:absolute;left:50%;top:-58%;width:0;height:0}
+.bow span{position:absolute;bottom:-6px;width:62px;height:42px;border:11px solid var(--r);border-radius:50%;background:transparent}
+.bow span:first-child{right:2px;transform:rotate(-22deg)}
+.bow span:nth-child(2){left:2px;transform:rotate(22deg)}
+.bow u{position:absolute;left:-13px;bottom:-14px;width:26px;height:24px;border-radius:9px;background:var(--r);box-shadow:inset -5px -4px 0 rgba(0,0,0,.14)}
+.box:hover .lid{transform:translateY(-6px) rotate(-2deg)}
+.box.shake{animation:shake .5s}
+@keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.box.open .lid{transform:translate(-55%,-170%) rotate(-28deg);opacity:0}
+.box.open .face i{transform:scaleY(-1) translateY(-6px)}
+.box.open{opacity:.35;transform:translateY(46px) scale(.88)}
+.box.drop{animation:drop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{transform:translateY(-120px) scale(.7);opacity:0}}
+
+.spark{position:absolute;left:50%;top:44%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--gold);opacity:0;pointer-events:none;z-index:3}
+.spark.go{animation:spark .9s ease-out forwards}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.3)}}
+
+/* the card */
+.card{position:relative;z-index:4;width:min(400px,92%);background:var(--snow);color:var(--ink);border-radius:22px;padding:26px 24px 22px;text-align:center;box-shadow:0 18px 0 rgba(0,0,0,.18),0 30px 60px rgba(0,0,0,.3);animation:rise .6s cubic-bezier(.3,1.4,.5,1)}
+.card[hidden]{display:none}
+.card::before{content:"";position:absolute;left:50%;top:-14px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px var(--snow)}
+@keyframes rise{from{transform:translateY(90px) scale(.55);opacity:0}}
+.pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 0 14px;background:#e9e2d6}
+.pic[hidden]{display:none}
+.cat{display:inline-block;font-weight:700;font-size:14px;color:var(--red2);background:#fde3e7;border-radius:999px;padding:3px 12px}
+.idea{font:500 clamp(21px,4.6vw,25px)/1.3 var(--title);margin:14px 0 10px}
+.gentle{margin:0 0 18px;color:#5a6b63;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.acts button{min-height:46px;border-radius:999px;padding:0 20px;font-weight:700;font-size:16px;border:2px solid var(--red)}
+#again{background:var(--red);color:#fff}
+
+.hint{position:relative;z-index:2;margin:26px auto 0;font-weight:700;color:var(--red2);font-size:17px}
+
+/* shelf */
+.shelf{background:var(--snow);color:var(--ink);padding-top:8px;padding-bottom:44px}
+.shelf .in{max-width:1000px;margin:0 auto}
+.shelf h2{font:600 clamp(24px,4vw,32px)/1.1 var(--title);margin:0 0 6px}
+.shelf p{margin:0 0 18px;color:#5a6b63}
+#tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+#tags li{position:relative;border-radius:10px 10px 10px 10px;padding:14px 16px 14px 34px;background:var(--c,#fde3e7);font-weight:600;font-size:15px;line-height:1.4;color:var(--ink)}
+#tags li::before{content:"";position:absolute;left:12px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--snow);box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.empty{grid-column:1/-1;background:none!important;border:2px dashed #d9ddd4;color:#7a857f!important;padding-left:16px!important}
+.empty::before{display:none}
+#reset{margin-top:16px;border:0;background:none;color:var(--red2);font-weight:700;min-height:44px;padding:0;text-decoration:underline}
+
+footer{background:var(--snow);color:var(--ink);padding-bottom:96px}
+footer .in{max-width:1000px;margin:0 auto;border-top:2px solid #ece6dc;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px;color:#5a6b63}
+footer a{color:var(--red2);font-weight:700}
+
+/* v2: what's inside switch */
+.mix{position:relative;z-index:2;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:18px auto 0;background:rgba(34,56,77,.08);border-radius:999px;padding:4px}
+.mix button{border:0;background:none;min-height:42px;padding:0 16px;border-radius:999px;font-weight:700;font-size:15px}
+.mix button[aria-pressed=true]{background:var(--gold);color:var(--sky-ink)}
+.tiny{margin:-2px 0 12px;font-size:15px;color:#5a6b63}
+.tiny[hidden]{display:none}
+.tiny b{color:var(--ink)}
+.cat.g{color:#7a4a00;background:#fff1d6}
+#story{background:transparent;color:var(--red2)}
+#share{background:transparent;color:var(--red2)}
+#copied{display:block;min-height:20px;margin-top:8px;font-size:14px;color:#5a6b63}
+
+/* v2: story card */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(20,36,52,.88);display:grid;place-items:center;padding:14px;overflow:auto}
+.ov[hidden]{display:none}
+.ovin{display:flex;flex-direction:column;align-items:center;gap:12px}
+#close{align-self:flex-end;border:0;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+.st{position:relative;overflow:hidden;height:min(78vh,760px);aspect-ratio:9/16;max-width:92vw;border-radius:22px;container-type:inline-size;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9cqw 7cqw 0;color:var(--sky-ink);
+background:radial-gradient(circle,#fff 1.6px,transparent 2.2px) 0 0/38px 38px,radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1.6px) 19px 22px/38px 38px,radial-gradient(ellipse 80% 50% at 50% 40%,var(--pine2),var(--pine) 70%)}
+.st .sb{font:600 5.2cqw/1.2 var(--title);display:flex;align-items:center;gap:2cqw}
+.st .sb svg{width:7cqw;height:7cqw}
+.st .sbox{width:32cqw;margin:7cqw 0 3cqw}
+.st .scard{position:relative;background:var(--snow);color:var(--ink);border-radius:5cqw;padding:8cqw 6cqw 7cqw;width:100%;box-shadow:0 2.4cqw 0 rgba(0,0,0,.18)}
+.st .cat{font-size:3.6cqw;padding:.6cqw 3cqw}
+.st .sidea{font:500 7cqw/1.28 var(--title);margin:4cqw 0 0}
+.st .stiny{font-size:4cqw;color:#5a6b63;margin:3cqw 0 0}
+.st .stiny[hidden]{display:none}
+.st .spic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3cqw;margin:0 0 4cqw;background:#e9e2d6}
+.st .spic[hidden]{display:none}
+.st.ph .sbox{width:15cqw;margin:3.5cqw 0 2.5cqw}
+.st.ph .scard{padding:4cqw 5cqw 6cqw}
+.st.ph .sidea{font-size:6.2cqw;margin-top:3cqw}
+.st .scall{font:600 5.6cqw/1.25 var(--title);margin:auto 0 2cqw;max-width:22ch;position:relative;z-index:1}
+.st .slink{font-weight:700;font-size:4.2cqw;color:var(--red2);margin:0 0 9cqw;position:relative;z-index:1;overflow-wrap:anywhere}
+.st .shill{position:absolute;left:-10%;right:-10%;bottom:-12cqw;height:24cqw;background:var(--snow);border-radius:50% 50% 0 0;opacity:.7}
+.shot{margin:0;color:#dfe9f2;font-size:15px;text-align:center;max-width:36ch}
+
+
+/* v7: lights, stars, glow, music */
+.garland{display:block;width:100%;height:46px;position:relative;z-index:2;margin-bottom:-14px;pointer-events:none}
+.garland g{animation:twinkle 3.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.35}}
+.trees circle{animation:twinkle 3.2s ease-in-out infinite}
+.trees circle:nth-child(2){animation-delay:-1.1s}.trees circle:nth-child(3){animation-delay:-2s}.trees circle:nth-child(4){animation-delay:-.6s}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:1}
+.stars b{position:absolute;width:var(--s);height:var(--s);background:#fff3c4;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;animation:star var(--d) ease-in-out var(--dl) infinite}
+@keyframes star{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(25deg)}}
+.halo{width:min(400px,92vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.85),rgba(255,236,170,.32) 38%,transparent 66%);animation:breathe 5.5s ease-in-out infinite;pointer-events:none;transition:opacity 1s}
+@keyframes breathe{50%{transform:scale(1.08);opacity:.7}}
+.stage:has(.box.open) .halo{opacity:.45}
+.burst{width:min(440px,96vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,252,235,.95),rgba(255,226,150,.5) 34%,transparent 64%);opacity:0;transform:scale(.3);pointer-events:none;z-index:3}
+.burst.go{animation:burst 1.5s ease-out forwards}
+@keyframes burst{30%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.flo{position:absolute;top:46%;width:11px;height:11px;margin-left:-5px;background:#f5c04a;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;pointer-events:none;z-index:3;animation:floatup 3s ease-out forwards}
+@keyframes floatup{15%{opacity:1}100%{opacity:0;transform:translate(var(--fx),-230px) rotate(90deg) scale(.6)}}
+
+.music{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:10px}
+#mus{position:relative;width:54px;height:54px;border-radius:50%;border:0;background:var(--snow);color:var(--red);display:grid;place-items:center;box-shadow:0 6px 0 rgba(34,56,77,.12),0 10px 26px rgba(34,56,77,.22)}
+#mus svg{width:26px;height:26px}
+#mus .eq{position:absolute;bottom:9px;display:flex;gap:2px;align-items:flex-end;height:8px}
+#mus .eq i{width:3px;height:3px;border-radius:2px;background:var(--gold)}
+#mus.on .eq i{animation:eq 1.4s ease-in-out infinite}
+#mus.on .eq i:nth-child(2){animation-delay:-.5s}#mus.on .eq i:nth-child(3){animation-delay:-.9s}
+@keyframes eq{50%{height:8px}}
+#mus .x{display:none}
+#mus.off .x{display:block}
+#mus.off{color:#8a98a6}
+#mus.wait::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(.85)}to{opacity:0;transform:scale(1.25)}}
+.tip{background:var(--snow);color:var(--sky-ink);font-weight:700;font-size:14px;border-radius:999px;padding:8px 14px;box-shadow:0 6px 18px rgba(34,56,77,.18);max-width:min(60vw,260px);line-height:1.3}
+.tip[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.snow,.stars,.flo{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="16" rx="3" fill="#d7263d"/><rect x="3" y="9" width="26" height="6" rx="2" fill="#d7263d"/><rect x="14" y="9" width="4" height="20" fill="#f5c04a"/><ellipse cx="11" cy="7" rx="5" ry="3.4" fill="none" stroke="#f5c04a" stroke-width="2.6" transform="rotate(20 11 7)"/><ellipse cx="21" cy="7" rx="5" ry="3.4" fill="none" stroke="#f5c04a" stroke-width="2.6" transform="rotate(-20 21 7)"/></svg>
+    <span data-i="brand">Little gift box</span>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="en" aria-pressed="true">EN</button>
+    <button id="th" aria-pressed="false">ไทย</button>
+  </div>
+</header>
+<svg class="garland" id="garland" viewBox="0 0 2400 46" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+
+<main class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <svg class="trees" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#174a38">
+      <path d="M40 150 L95 40 L150 150Z"/><path d="M130 150 L170 70 L210 150Z"/><path d="M250 150 L300 55 L350 150Z"/>
+      <path d="M830 150 L880 50 L930 150Z"/><path d="M920 150 L965 75 L1010 150Z"/><path d="M1040 150 L1100 30 L1160 150Z"/><path d="M1140 150 L1175 85 L1210 150Z"/>
+    </g>
+    <g fill="#245f49">
+      <path d="M-10 150 L35 80 L80 150Z"/><path d="M180 150 L225 85 L270 150Z"/><path d="M970 150 L1020 70 L1070 150Z"/>
+    </g>
+    <g fill="#f5c04a"><circle cx="95" cy="40" r="5"/><circle cx="1100" cy="30" r="5"/><circle cx="300" cy="55" r="4"/><circle cx="880" cy="50" r="4"/></g>
+  </svg>
+  <div class="hill" aria-hidden="true"></div>
+
+  <h1 class="band" data-i="h1">Open a little gift for yourself</h1>
+  <p class="sub band" id="sub"></p>
+
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <button id="box" class="box" aria-label="Open the gift box">
+      <span class="shadow"></span>
+      <span class="bob">
+      <span class="body"><span class="face"><i></i><i></i><em></em><em></em><b></b></span></span>
+      <span class="lid"><span class="bow"><span></span><span></span><u></u></span></span>
+      </span>
+    </button>
+    <div class="burst" id="burst" aria-hidden="true"></div>
+    <div id="sparks" aria-hidden="true"></div>
+    <article id="card" class="card" hidden aria-live="polite">
+      <img class="pic" id="pic" alt="" hidden>
+      <span class="cat" id="cat"></span>
+      <p class="idea" id="idea"></p>
+      <p class="tiny" id="tiny" hidden></p>
+      <p class="gentle" id="gentle">Take your time. There is no wrong way to do this.</p>
+      <div class="acts">
+        <button id="again" data-i="again">Open another gift</button>
+        <button id="share" data-i="share">Share</button>
+        <button id="story" data-i="story">Story card</button>
+      </div>
+      <span id="copied" role="status"></span>
+    </article>
+  </div>
+  <p class="hint band" id="hint" data-i="hint">Tap the box to open it</p>
+</main>
+
+<section class="band shelf">
+  <div class="in">
+    <h2 data-i="shelf">Gifts you've opened</h2>
+    <p data-i="shelfsub">They stay here on this device, so you can come back to them.</p>
+    <ul id="tags"></ul>
+    <button id="reset" data-i="reset" hidden>Start over</button>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <span id="help"><span data-i="help">If this season feels heavy, you don't have to carry it alone. If you're in crisis, please call your local emergency number or a crisis line in your country.</span><span data-i="help2"></span></span>
+    <span data-i="free">Free for everyone. Nothing to sign up for.</span>
+    <span data-i="photos">Gift photos from Unsplash.</span>
+  </div>
+</footer>
+
+<div class="music">
+  <span class="tip" id="tip" data-i="tapHint" hidden>Tap anywhere for soft music</span>
+  <button id="mus" class="wait" aria-label="Play music" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.2l10-2v11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.6" cy="17.6" r="2.6" fill="currentColor"/><circle cx="16.6" cy="15" r="2.6" fill="currentColor"/><path class="x" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span class="eq"><i></i><i></i><i></i></span>
+  </button>
+</div>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="Story card">
+  <div class="ovin">
+    <button id="close" data-i="close">Close</button>
+    <div class="st" id="st">
+      <div class="sb"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="16" rx="3" fill="#d7263d"/><rect x="3" y="9" width="26" height="6" rx="2" fill="#d7263d"/><rect x="14" y="9" width="4" height="20" fill="#f5c04a"/><ellipse cx="11" cy="7" rx="5" ry="3.4" fill="none" stroke="#f5c04a" stroke-width="2.6" transform="rotate(20 11 7)"/><ellipse cx="21" cy="7" rx="5" ry="3.4" fill="none" stroke="#f5c04a" stroke-width="2.6" transform="rotate(-20 21 7)"/></svg><span data-i="brand">Little gift box</span></div>
+      <svg class="sbox" viewBox="0 0 120 110" aria-hidden="true">
+        <ellipse cx="62" cy="104" rx="50" ry="6" fill="rgba(0,0,0,.25)"/>
+        <rect x="14" y="44" width="92" height="58" rx="9" fill="#d7263d"/><rect x="52" y="44" width="16" height="58" fill="#f5c04a"/>
+        <rect x="6" y="18" width="108" height="20" rx="7" fill="#d7263d" transform="rotate(-12 60 28)"/><rect x="51" y="14" width="16" height="22" fill="#f5c04a" transform="rotate(-12 60 28)"/>
+        <circle cx="30" cy="8" r="3" fill="#f5c04a"/><circle cx="92" cy="4" r="3.6" fill="#f5c04a"/><circle cx="104" cy="22" r="2.4" fill="#f7a8b8"/><circle cx="18" cy="26" r="2.4" fill="#fffaf3"/>
+        <path d="M38 62 q6 -7 12 0 M70 62 q6 -7 12 0" fill="none" stroke="#3a0d16" stroke-width="3.4" stroke-linecap="round"/>
+        <ellipse cx="34" cy="72" rx="6" ry="3.4" fill="#ff8fa3" opacity=".8"/><ellipse cx="86" cy="72" rx="6" ry="3.4" fill="#ff8fa3" opacity=".8"/>
+        <path d="M55 72 q5 5 10 0" fill="none" stroke="#3a0d16" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="scard">
+        <img class="spic" id="spic" alt="" hidden>
+        <span class="cat" id="scat"></span>
+        <p class="sidea" id="sidea"></p>
+        <p class="stiny" id="stiny" hidden></p>
+      </div>
+      <p class="scall" data-i="scall">Open your own little gift box</p>
+      <p class="slink" id="slink">#LittleGiftBox</p>
+      <div class="shill"></div>
+    </div>
+    <p class="shot" data-i="shot">Take a screenshot to post it in your story.</p>
+  </div>
+</div>
+
+<script>
+{
+/* When the site has a public web address, put it here, e.g. "https://littlegiftbox.vercel.app". */
+const SITE="https://christmascametome.vercel.app";
+
+const T={
+ en:{brand:"Little gift box",h1:"Open a little gift for yourself",hint:"Tap the box to open it",again:"Open another gift",share:"Share",story:"Story card",close:"Close",
+  gentleS:"Take your time. There is no wrong way to do this.",gentleG:"Give it to someone you care about. Add a little note and it means even more.",
+  mboth:"Surprise me",mself:"Self-love",mgift:"Gift ideas",tinyL:"Tiny version:",
+  shared:"Shared. Thank you for passing the kindness on.",copiedLink:"Copied the card and the link. Paste it anywhere you like.",copiedNoLink:"Copied the card. The link back gets added once the site is online.",copyfail:"Couldn't copy here. You can select the text instead.",
+  scall:"Open your own little gift box",shot:"Take a screenshot to post it in your story.",
+  shelf:"Gifts you've opened",shelfsub:"They stay here on this device, so you can come back to them.",reset:"Start over",empty:"Nothing here yet. Your first gift is waiting above.",help:"If this season feels heavy, you don't have to carry it alone. If you're in crisis, please call your local emergency number or a crisis line in your country.",help2:"",free:"Free for everyone. Nothing to sign up for.",photos:"Gift photos from Unsplash and Pexels.",aria:"Open the gift box",tapHint:"Tap anywhere for soft music",musOn:"Music is on. Tap to turn it off",musOff:"Turn music on",
+  cats:{body:"for your body",heart:"for your heart",mind:"for your mind",rest:"for your rest",free:"gift idea, free from the heart",small:"gift idea, small and sweet",treat:"gift idea, a little treat",dream:"gift idea, dream big (for fun)"},
+  days:n=>n===1?"Christmas is tomorrow":`Christmas is ${n} days away`,xmas:"Merry Christmas",after:"Happy holidays",
+  msg:(g,idea,tiny)=>`${g?"I opened a little Christmas gift box and got a gift idea:":"I opened a little Christmas gift box and got this:"}\n\n“${idea}”${tiny?"\n(Tiny version: "+tiny+")":""}\n\nOpen your own box #LittleGiftBox`},
+ th:{brand:"กล่องของขวัญเล็กๆ",h1:"เปิดของขวัญเล็กๆ ให้ตัวเอง",hint:"แตะที่กล่องเพื่อเปิดได้เลย",again:"เปิดอีกกล่อง",share:"แชร์",story:"การ์ดลงสตอรี่",close:"ปิด",
+  gentleS:"ค่อยๆ ทำนะ ไม่มีวิธีไหนที่ผิดเลย",gentleG:"ให้คนที่เราห่วงใยดูนะ เขียนโน้ตเล็กๆ แนบไปด้วย จะยิ่งมีความหมาย",
+  mboth:"สุ่มเลย",mself:"รักตัวเอง",mgift:"ไอเดียของขวัญ",tinyL:"เวอร์ชันจิ๋ว:",
+  shared:"แชร์แล้ว ขอบคุณที่ส่งต่อความอบอุ่นนะ",copiedLink:"คัดลอกการ์ดและลิงก์แล้ว วางที่ไหนก็ได้เลย",copiedNoLink:"คัดลอกการ์ดแล้ว ลิงก์กลับมาที่เว็บจะใส่ได้เมื่อเว็บขึ้นออนไลน์",copyfail:"คัดลอกตรงนี้ไม่ได้ ลองกดเลือกข้อความแทนนะ",
+  scall:"มาเปิดกล่องของขวัญของเธอเองนะ",shot:"แคปหน้าจอไว้ลงสตอรี่ได้เลย",
+  shelf:"ของขวัญที่เปิดแล้ว",shelfsub:"เก็บไว้ในเครื่องนี้ กลับมาอ่านอีกได้เสมอ",reset:"เริ่มใหม่",empty:"ยังไม่มีเลย ของขวัญชิ้นแรกรออยู่ข้างบนนะ",help:"ถ้าช่วงนี้รู้สึกหนัก ไม่ต้องแบกไว้คนเดียวนะ ถ้ารู้สึกว่ากำลังอยู่ในภาวะวิกฤต โทรหาเบอร์ฉุกเฉินหรือสายด่วนช่วยเหลือในประเทศของคุณได้เลย",help2:"",free:"ฟรีสำหรับทุกคน ไม่ต้องสมัครอะไรเลย",photos:"รูปของขวัญจาก Unsplash และ Pexels",aria:"เปิดกล่องของขวัญ",tapHint:"แตะตรงไหนก็ได้ เพื่อฟังเพลงเบาๆ",musOn:"เพลงเปิดอยู่ แตะเพื่อปิด",musOff:"เปิดเพลง",
+  cats:{body:"สำหรับร่างกาย",heart:"สำหรับหัวใจ",mind:"สำหรับความคิด",rest:"สำหรับการพักผ่อน",free:"ไอเดียของขวัญ ฟรี จากใจ",small:"ไอเดียของขวัญ เล็กๆ แต่อบอุ่น",treat:"ไอเดียของขวัญ ของพิเศษ",dream:"ไอเดียของขวัญ ฝันให้สุด (ขำๆ)"},
+  days:n=>n===1?"พรุ่งนี้ก็คริสต์มาสแล้ว":`อีก ${n} วันก็คริสต์มาสแล้ว`,xmas:"สุขสันต์วันคริสต์มาส",after:"สุขสันต์เทศกาลวันหยุด",
+  msg:(g,idea,tiny)=>`${g?"เราเปิดกล่องของขวัญคริสต์มาส แล้วได้ไอเดียของขวัญ:":"เราเปิดกล่องของขวัญคริสต์มาส แล้วได้สิ่งนี้:"}\n\n“${idea}”${tiny?"\n(เวอร์ชันจิ๋ว: "+tiny+")":""}\n\nมาเปิดกล่องของเธอเองนะ #LittleGiftBox`}
+};
+
+/* v4: gift ideas only */
+const SELF=[];
+/* gift ideas: [kind, English, Thai, tiny English, tiny Thai] */
+const GIFT=[
+  ["small", "A cosy knitted scarf in their favourite colour.", "ผ้าพันคอไหมพรมอุ่นๆ สีที่เขาชอบ"],
+  ["small", "A big, soft Christmas sweater.", "เสื้อสเวตเตอร์คริสต์มาสตัวใหญ่นุ่มๆ"],
+  ["small", "Soft, cosy pyjamas for slow mornings.", "ชุดนอนนุ่มๆ ไว้ใส่ตอนเช้าวันหยุดสบายๆ"],
+  ["treat", "A pair of comfy white sneakers.", "รองเท้าผ้าใบสีขาวใส่สบาย"],
+  ["small", "A warm hoodie they'll wear all winter.", "เสื้อฮู้ดตัวอุ่นที่ใส่ได้ทั้งหน้าหนาว"],
+  ["small", "A knitted beanie and gloves set.", "หมวกไหมพรมกับถุงมือเป็นเซ็ตคู่กัน"],
+  ["small", "A scented candle that smells like Christmas.", "เทียนหอมกลิ่นคริสต์มาส"],
+  ["small", "A soft teddy bear to hug.", "ตุ๊กตาหมีตัวนุ่มนิ่มไว้กอด"],
+  ["small", "A cute mug with a box of their favourite tea.", "แก้วมัคน่ารักกับชากล่องโปรดของเขา"],
+  ["small", "A pretty notebook and a nice pen.", "สมุดโน้ตเล่มสวยกับปากกาดีๆ สักด้าม"],
+  ["small", "A box of fancy chocolates.", "ช็อกโกแลตกล่องสวย"],
+  ["treat", "A bottle of their favourite perfume.", "น้ำหอมกลิ่นที่เขาชอบสักขวด"],
+  ["treat", "An instant camera to catch little moments.", "กล้องอินสแตนท์ไว้เก็บช่วงเวลาเล็กๆ"],
+ ["small","Buy a friend their usual coffee and leave it on their desk.","ซื้อกาแฟแก้วโปรดไปวางไว้บนโต๊ะเพื่อน"],
+  ["treat", "Wireless headphones for their music.", "หูฟังไร้สายไว้ฟังเพลงโปรด"],
+  ["treat", "A classic wristwatch.", "นาฬิกาข้อมือเรือนสวย"],
+ ["small","Send them a real postcard in the mail.","ส่งโปสการ์ดจริงๆ ทางไปรษณีย์ให้เขา"],
+ ["small","Give someone a small plant for their desk or window.","ให้ต้นไม้เล็กๆ ไว้ตั้งที่โต๊ะหรือริมหน้าต่าง"],
+ ["small","Give them a book that changed you, with a note on the first page.","ให้หนังสือเล่มที่เปลี่ยนเรา พร้อมเขียนโน้ตไว้หน้าแรก"],
+ ["small","Bring snacks for the whole team or class.","ซื้อขนมไปฝากทั้งทีมหรือทั้งห้อง"],
+  ["small", "A fluffy blanket for movie nights.", "ผ้าห่มขนนุ่มไว้ห่มตอนดูหนัง"],
+ ["small","Buy fresh flowers for your mom, or anyone who raised you.","ซื้อดอกไม้สดให้แม่ หรือใครก็ได้ที่เลี้ยงเรามา"],
+ ["small","Pack a little care box with tea, a candle and a handwritten note.","จัดกล่องของขวัญเล็กๆ ใส่ชา เทียนหอม และโน้ตเขียนด้วยมือ"],
+  ["small", "Fuzzy slippers to keep their feet warm.", "รองเท้าใส่ในบ้านขนนุ่ม ให้เท้าอุ่น"],
+ ["small","Get matching socks or keychains for you and your best friend.","ซื้อถุงเท้าหรือพวงกุญแจคู่ให้ตัวเองกับเพื่อนสนิท"],
+ ["donate","Donate a meal through a food bank or a free food kitchen near you.","บริจาคอาหารสักมื้อผ่านธนาคารอาหารหรือโรงทานใกล้บ้าน"],
+ ["donate","Give blood. It costs nothing and can save a life.","ไปบริจาคเลือด ไม่เสียเงินสักบาท แต่อาจช่วยชีวิตคนได้"],
+ ["donate","Buy a bag of food for an animal shelter.","ซื้ออาหารสัตว์สักถุงไปให้ศูนย์พักพิงสัตว์"],
+ ["donate","Donate warm clothes or blankets you don't use anymore.","บริจาคเสื้อกันหนาวหรือผ้าห่มที่ไม่ได้ใช้แล้ว"],
+ ["donate","Give school supplies or books to a school that needs them.","บริจาคอุปกรณ์การเรียนหรือหนังสือให้โรงเรียนที่ขาดแคลน"],
+ ["donate","Donate in someone's name, then tell them it's their gift.","บริจาคในนามของเขา แล้วบอกเขาว่านี่คือของขวัญ"],
+ ["donate","Give your time: volunteer for a few hours this holiday.","ให้เวลาเป็นของขวัญ ไปเป็นอาสาสมัครสักไม่กี่ชั่วโมงช่วงวันหยุด"],
+ ["donate","Donate toys to children in a hospital or a children's home.","บริจาคของเล่นให้เด็กในโรงพยาบาลหรือบ้านเด็ก"],
+ ["donate","Plant a tree, or support a group that does.","ปลูกต้นไม้สักต้น หรือสนับสนุนกลุ่มที่ช่วยปลูกป่า"],
+ ["dream","An iPhone 18 Pro.","iPhone 18 Pro","A cute phone case.","เคสมือถือน่ารักๆ"],
+ ["dream","A whole house.","บ้านทั้งหลัง","A gingerbread house you build together.","บ้านขนมปังขิงที่ประกอบด้วยกัน"],
+ ["dream","A trip to Japan to see the snow.","ทริปไปดูหิมะที่ญี่ปุ่น","A snow globe.","ลูกแก้วหิมะ"],
+ ["dream","A brand-new car.","รถคันใหม่","A toy car with a big bow on top.","รถของเล่นติดโบว์ใหญ่ๆ"],
+ ["dream","A year of free coffee.","กาแฟฟรีทั้งปี","One really good coffee, together.","กาแฟอร่อยๆ หนึ่งแก้ว นั่งดื่มด้วยกัน"],
+ ["dream","Front-row tickets to their favourite artist.","ตั๋วคอนเสิร์ตแถวหน้าศิลปินคนโปรด","Their favourite album on while you sing along together.","เปิดเพลงศิลปินคนโปรดแล้วร้องตามด้วยกัน"],
+ ["dream","A star named after them.","ตั้งชื่อดาวตามชื่อเขา","Glow-in-the-dark stars for their ceiling.","สติกเกอร์ดาวเรืองแสงติดเพดาน"],
+ ["dream","A private island.","เกาะส่วนตัว","A beach day together.","ไปเที่ยวทะเลด้วยกันสักวัน"],
+ ["dream","A first-class flight home for someone who lives far away.","ตั๋วเครื่องบินชั้นหนึ่งพาคนไกลบ้านกลับบ้าน","A video call that lasts as long as they like.","วิดีโอคอลคุยกันนานเท่าที่อยากคุย"],
+ ["dream","A year of their rent, paid.","ค่าเช่าห้องทั้งปี","A soft new cushion for their room.","หมอนอิงนุ่มๆ ใบใหม่ไว้ในห้อง"],
+ ["dream","A personal chef for a month.","เชฟส่วนตัวหนึ่งเดือน","Breakfast in bed, made by you.","อาหารเช้าบนเตียงที่เราทำเอง"],
+ ["dream","A gold necklace.","สร้อยทองเส้นใหญ่","A friendship bracelet you made yourself.","สร้อยข้อมือมิตรภาพที่เราถักเอง"]
+];
+const GIFTS=GIFT.filter(g=>g[0]!=="donate");
+const I=SELF.concat(GIFTS);
+const ALT=[["A knitted scarf with fairy lights","ผ้าพันคอไหมพรมกับไฟประดับ"],["A Christmas sweater being unwrapped","เสื้อสเวตเตอร์คริสต์มาสในห่อของขวัญ"],["A woman in plaid pyjamas with a mug","ผู้หญิงใส่ชุดนอนลายสก็อตถือแก้ว"],["A pair of white sneakers","รองเท้าผ้าใบสีขาวหนึ่งคู่"],["A smiling woman in a pink hoodie","ผู้หญิงยิ้มใส่เสื้อฮู้ดสีชมพู"],["A pink knitted beanie and gloves","หมวกไหมพรมและถุงมือสีชมพู"],["Christmas scented candles","เทียนหอมคริสต์มาส"],["A teddy bear with gift boxes","ตุ๊กตาหมีกับกล่องของขวัญ"],["A mug of tea on a wrapped gift","แก้วชาวางบนกล่องของขวัญ"],["A mint notebook with a pen","สมุดโน้ตสีมิ้นต์กับปากกา"],["A gold box of chocolates","ช็อกโกแลตในกล่องสีทอง"],["A perfume bottle","ขวดน้ำหอม"],["Someone taking a photo with an instant camera","คนถ่ายรูปด้วยกล้องอินสแตนท์"],["A coffee mug on a desk","แก้วกาแฟบนโต๊ะ"],["Headphones on a stand","หูฟังบนขาตั้ง"],["A wristwatch on rose petals","นาฬิกาข้อมือบนกลีบกุหลาบ"],["Old postcards with handwriting","โปสการ์ดเก่าที่มีลายมือ"],["A small plant in a hand","ต้นไม้เล็กในมือ"],["A book tied with a red ribbon","หนังสือผูกริบบิ้นแดง"],["A box of donuts","กล่องโดนัท"],["A soft green fluffy blanket","ผ้าห่มขนนุ่มสีเขียว"],["Orange flowers","ดอกไม้สีส้ม"],["Candles, a mug and a soft blanket","เทียน แก้ว และผ้าห่มนุ่มๆ"],["A pair of fluffy slippers","รองเท้าใส่ในบ้านขนนุ่มหนึ่งคู่"],["Cozy Christmas socks","ถุงเท้าคริสต์มาส"],["A phone in a hand","มือถือในมือ"],["A house glowing at night","บ้านเปิดไฟอุ่นยามค่ำ"],["A snowy village house in Japan","บ้านในหมู่บ้านหิมะที่ญี่ปุ่น"],["A red car with a gold bow","รถสีแดงผูกโบว์ทอง"],["A heart in a latte","ลาเต้รูปหัวใจ"],["A crowd at a concert","ผู้คนในคอนเสิร์ต"],["The Milky Way and stars","ทางช้างเผือกและดวงดาว"],["A tropical island from above","เกาะเขตร้อนมองจากด้านบน"],["Clouds from a plane window","ก้อนเมฆจากหน้าต่างเครื่องบิน"],["A cozy living room","ห้องนั่งเล่นอบอุ่น"],["A chef holding a plated dish","เชฟถือจานอาหาร"],["A gold necklace","สร้อยคอทอง"]];
+const pic=n=>isGift(n)?"img/g"+String(n-SELF.length).padStart(2,"0")+".jpg":"";
+function setPic(el,n){const src=pic(n);el.hidden=!src;if(src){el.src=src;el.alt=ALT[n-SELF.length][S.lang==="th"?1:0]}else{el.removeAttribute("src");el.alt=""}}
+const isGift=n=>n>=SELF.length;
+
+const W=[
+ {w:"#d7263d",r:"#f5c04a",d:"rgba(255,255,255,.16)",c:"#fde3e7"},
+ {w:"#fffaf3",r:"#d7263d",d:"rgba(215,38,61,.12)",c:"#fff1d6"},
+ {w:"#f7a8b8",r:"#fffaf3",d:"rgba(255,255,255,.35)",c:"#fde3e7"},
+ {w:"#f5c04a",r:"#d7263d",d:"rgba(255,255,255,.3)",c:"#fff1d6"},
+ {w:"#2f8a63",r:"#fffaf3",d:"rgba(255,255,255,.14)",c:"#dff1e7"}
+];
+
+const $=id=>document.getElementById(id);
+const box=$("box"),card=$("card"),hint=$("hint");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let link=SITE;
+try{if(!link&&window.top===window&&/^https?:$/.test(location.protocol))link=location.origin+location.pathname}catch(e){}
+let S={lang:"en",mix:"both",opened:[],cur:-1,wrap:0,isOpen:false};
+
+const load=()=>{try{const s=JSON.parse(localStorage.getItem("giftbox-v4")||"{}");if(s.lang)S.lang=s.lang;if(["both","self","gift"].includes(s.mix))S.mix=s.mix;if(Array.isArray(s.opened))S.opened=s.opened.filter(n=>I[n]);if(typeof s.wrap==="number")S.wrap=s.wrap%W.length}catch(e){}};
+const save=()=>{try{localStorage.setItem("giftbox-v4",JSON.stringify({lang:S.lang,mix:S.mix,opened:S.opened,wrap:S.wrap}))}catch(e){}};
+
+function today(){
+  const t=T[S.lang],d=new Date(),y=d.getFullYear(),m=d.getMonth(),day=d.getDate();
+  if(m===11&&day===25)return t.xmas;
+  if(m===11&&day>25)return t.after;
+  const x=new Date(y,11,25),n=Math.round((x-new Date(y,m,day))/864e5);
+  return t.days(n);
+}
+
+function wrapBox(){const w=W[S.wrap];box.style.setProperty("--w",w.w);box.style.setProperty("--r",w.r);box.style.setProperty("--d",w.d)}
+
+const txt=n=>{const g=I[n],th=S.lang==="th";return{kind:g[0],gift:isGift(n),idea:th?g[2]:g[1],tiny:g[3]?(th?g[4]:g[3]):""}};
+function setCat(el,x){el.textContent=T[S.lang].cats[x.kind];el.classList.toggle("g",x.gift)}
+
+function showIdea(){
+  if(S.cur<0)return;
+  const x=txt(S.cur),t=T[S.lang];
+  setPic($("pic"),S.cur);setCat($("cat"),x);
+  $("idea").textContent=x.idea;
+  const ti=$("tiny");ti.hidden=!x.tiny;ti.textContent="";
+  if(x.tiny){const b=document.createElement("b");b.textContent=t.tinyL+" ";ti.append(b,x.tiny)}
+  $("gentle").textContent=x.gift?t.gentleG:t.gentleS;
+}
+
+function tags(){
+  const ul=$("tags"),t=T[S.lang];
+  ul.textContent="";
+  if(!S.opened.length){const li=document.createElement("li");li.className="empty";li.textContent=t.empty;ul.append(li)}
+  S.opened.slice().reverse().forEach((n,k)=>{
+    const li=document.createElement("li");
+    li.textContent=txt(n).idea;
+    li.style.setProperty("--c",W[(S.opened.length-1-k)%W.length].c);
+    ul.append(li);
+  });
+  $("reset").hidden=!S.opened.length;
+}
+
+function mixBtns(){}
+
+function lang(l){
+  S.lang=l;document.documentElement.lang=l;
+  const t=T[l];
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(typeof v==="string")e.textContent=v});
+  $("en").setAttribute("aria-pressed",l==="en");$("th").setAttribute("aria-pressed",l==="th");
+  box.setAttribute("aria-label",t.aria);
+  $("sub").textContent=today();
+  $("copied").textContent="";
+  showIdea();tags();save();snap();
+  if(typeof Music!=="undefined")Music.look();
+}
+
+function pick(){
+  const ok=i=>isGift(i);
+  let pool=I.map((_,i)=>i).filter(i=>ok(i)&&!S.opened.includes(i)&&i!==S.cur);
+  if(!pool.length)pool=I.map((_,i)=>i).filter(i=>ok(i)&&i!==S.cur);
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function sparks(){
+  if(reduce)return;
+  const wrap=$("sparks");wrap.textContent="";
+  const bu=$("burst");bu.classList.remove("go");void bu.offsetWidth;bu.classList.add("go");
+  for(let i=0;i<10;i++){
+    const f=document.createElement("span");f.className="flo";
+    f.style.left=(32+Math.random()*36)+"%";f.style.setProperty("--fx",(Math.random()*90-45).toFixed(0)+"px");
+    f.style.animationDelay=(.15+Math.random()*.7).toFixed(2)+"s";f.style.animationDuration=(2.6+Math.random()*1.8).toFixed(1)+"s";
+    if(i%3===1)f.style.background="#fffaf3";
+    wrap.append(f);
+  }
+  const cols=["#f5c04a","#fffaf3","#f7a8b8","#f5c04a"];
+  for(let i=0;i<16;i++){
+    const s=document.createElement("span"),a=(i/16)*Math.PI*2,r=110+Math.random()*60;
+    s.className="spark";s.style.background=cols[i%4];
+    s.style.setProperty("--sx",Math.cos(a)*r+"px");s.style.setProperty("--sy",Math.sin(a)*r-60+"px");
+    wrap.append(s);requestAnimationFrame(()=>s.classList.add("go"));
+  }
+}
+
+function openBox(){
+  if(S.isOpen)return;
+  S.isOpen=true;S.cur=pick();Music.chime();
+  if(!S.opened.includes(S.cur))S.opened.push(S.cur);
+  box.disabled=true;hint.style.visibility="hidden";
+  const reveal=()=>{box.classList.remove("shake");box.classList.add("open");sparks();
+    setTimeout(()=>{showIdea();card.hidden=false;$("copied").textContent="";tags();save();snap();$("again").focus({preventScroll:true})},reduce?0:420)};
+  if(reduce)reveal();else{box.classList.add("shake");setTimeout(reveal,480)}
+}
+
+function again(){
+  card.hidden=true;S.isOpen=false;S.wrap=(S.wrap+1)%W.length;wrapBox();
+  box.classList.remove("open");box.disabled=false;hint.style.visibility="visible";
+  if(!reduce){box.classList.remove("drop");void box.offsetWidth;box.classList.add("drop")}
+  save();snap();box.focus({preventScroll:true});
+}
+
+function share(){
+  const t=T[S.lang],x=txt(S.cur),m=t.msg(x.gift,x.idea,x.tiny),st=$("copied");
+  const copy=()=>{try{navigator.clipboard.writeText(link?m+"\n"+link:m).then(()=>{st.textContent=link?t.copiedLink:t.copiedNoLink},()=>{st.textContent=t.copyfail})}catch(e){st.textContent=t.copyfail}};
+  if(link&&navigator.share){navigator.share({title:t.brand,text:m,url:link}).then(()=>{st.textContent=t.shared},e=>{if(!e||e.name!=="AbortError")copy()})}
+  else copy();
+}
+
+function story(){
+  const t=T[S.lang],x=txt(S.cur);
+  setPic($("spic"),S.cur);$("st").classList.toggle("ph",!!pic(S.cur));
+  setCat($("scat"),x);$("sidea").textContent=x.idea;
+  const st=$("stiny");st.hidden=!x.tiny;st.textContent=x.tiny?t.tinyL+" "+x.tiny:"";
+  $("slink").textContent=link?link.replace(/^https?:\/\//,"").replace(/\/$/,""):"#LittleGiftBox";
+  $("ov").hidden=false;$("close").focus();
+}
+function closeStory(){$("ov").hidden=true;$("story").focus({preventScroll:true})}
+
+function snow(){
+  if(reduce)return;
+  const s=$("snow");
+  s.innerHTML=Array.from({length:40},(_,k)=>{const z=3+Math.random()*5+(k%7===0?4:0),dur=15+Math.random()*12;
+    return `<i ${k%7===0?'class="soft" ':''}style="left:${Math.random()*100}%;width:${z}px;height:${z}px;--x:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s;opacity:${(.4+Math.random()*.5).toFixed(2)}"></i>`}).join("");
+}
+
+/* v7: twinkling string lights and little stars */
+function garland(){
+  const g=$("garland"),cols=["#d7263d","#f5c04a","#f7a8b8","#2f8a63","#fffaf3"],step=120;
+  let d="M0 5",b="",k=0;
+  for(let x=0;x<2400;x+=step){
+    d+=` Q${x+step/2} 34 ${x+step} 5`;
+    for(const t of [.22,.5,.78]){
+      const px=x+step*t,py=(1-t)*(1-t)*5+2*(1-t)*t*34+t*t*5,c=cols[k++%cols.length],dur=(2.6+Math.random()*2.4).toFixed(1);
+      b+=`<g style="animation-duration:${dur}s;animation-delay:-${(Math.random()*4).toFixed(1)}s"><circle cx="${px.toFixed(1)}" cy="${(py+8).toFixed(1)}" r="10" fill="${c}" opacity=".28"/><rect x="${(px-2.5).toFixed(1)}" y="${(py-1).toFixed(1)}" width="5" height="4" rx="1" fill="#245f49"/><ellipse cx="${px.toFixed(1)}" cy="${(py+8).toFixed(1)}" rx="4.6" ry="6" fill="${c}"/></g>`;
+    }
+  }
+  g.innerHTML=`<path d="${d}" fill="none" stroke="#245f49" stroke-width="2" opacity=".7"/>`+b;
+}
+function stars(){
+  if(reduce)return;
+  $("stars").innerHTML=Array.from({length:16},()=>`<b style="left:${(Math.random()*96).toFixed(1)}%;top:${(4+Math.random()*58).toFixed(1)}%;--s:${(8+Math.random()*10).toFixed(0)}px;--d:${(4+Math.random()*4).toFixed(1)}s;--dl:-${(Math.random()*8).toFixed(1)}s"></b>`).join("");
+}
+
+/* v7: soft music, made right in the page (no outside files) */
+const Music=(()=>{
+  const KEY="giftbox-v8-sound",btn=$("mus"),tip=$("tip");
+  let muted=false,ctx=null,out=null,bus=null,timer=null,next=0,bar=0,last=76,playing=false;
+  try{muted=localStorage.getItem(KEY)==="off"}catch(e){}
+  const hz=m=>440*2**((m-69)/12);
+  /* gentle chords: Cmaj7, Am7, Fmaj7, G6 */
+  const CH=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,64]];
+  const MEL=[72,74,76,79,81,84,86,88];
+  function build(){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    /* iPhone: play even when the ring switch is on silent */
+    try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+    ctx=new AC();
+    out=ctx.createGain();out.gain.value=0;
+    const comp=ctx.createDynamicsCompressor(),lp=ctx.createBiquadFilter();
+    lp.type="lowpass";lp.frequency.value=4500;
+    comp.threshold.value=-12;comp.knee.value=10;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
+    bus=ctx.createGain();
+    const len=Math.floor(ctx.sampleRate*4),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){const a=ir.getChannelData(c);for(let i=0;i<len;i++)a[i]=(Math.random()*2-1)*(1-i/len)**2.8}
+    const verb=ctx.createConvolver(),wet=ctx.createGain();verb.buffer=ir;wet.gain.value=.6;
+    bus.connect(lp);bus.connect(verb);verb.connect(wet);wet.connect(lp);
+    lp.connect(out);out.connect(comp);comp.connect(ctx.destination);
+    ctx.onstatechange=()=>{if(ctx.state==="running"&&!muted&&!playing)begin();look()};
+    return true;
+  }
+  function tone(f,type,t,a,hold,rel,vol){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+a);
+    g.gain.setValueAtTime(vol,t+a+hold);g.gain.exponentialRampToValueAtTime(.0001,t+a+hold+rel);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+a+hold+rel+.1);
+  }
+  function bell(m,t,vol){
+    tone(hz(m),"sine",t,.006,0,2.6,vol);
+    tone(hz(m)*2,"sine",t,.004,0,1.2,vol*.22);
+    tone(hz(m)*4.01,"sine",t,.003,0,.5,vol*.06);
+  }
+  function pad(ch,t,dur){
+    ch.forEach(m=>{tone(hz(m),"sine",t,2.4,dur-2.4,3.2,.04);tone(hz(m)*1.003,"triangle",t,2.8,dur-2.8,3.2,.014);tone(hz(m)*2,"sine",t,2.8,dur-2.8,3.2,.014)});
+  }
+  function plan(){
+    while(next<ctx.currentTime+3){
+      const ch=CH[bar%CH.length],dur=8;
+      pad(ch,next,dur);
+      for(let s=0;s<8;s++){
+        if(Math.random()<(s===0?.9:.42)){
+          let i=MEL.indexOf(last);if(i<0)i=2;
+          i=Math.max(0,Math.min(MEL.length-1,i+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));
+          last=MEL[i];
+          bell(last,next+s+(s?Math.random()*.08:0),.11+Math.random()*.05);
+        }
+      }
+      next+=dur;bar++;
+    }
+  }
+  function begin(){
+    if(!ctx||ctx.state!=="running"||muted)return;
+    playing=true;next=Math.max(next,ctx.currentTime+.1);
+    const g=out.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(1,t+3);
+    plan();clearInterval(timer);timer=setInterval(plan,1000);look();
+  }
+  function stop(){
+    playing=false;clearInterval(timer);
+    if(ctx){const g=out.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.8)}
+    look();
+  }
+  function wake(){
+    if(muted)return;
+    if(!ctx&&!build())return;
+    try{const p=ctx.resume();if(p&&p.then)p.then(begin,()=>{})}catch(e){}
+    begin();
+  }
+  function look(){
+    const t=T[S.lang],on=playing&&ctx&&ctx.state==="running";
+    btn.className=on?"on":muted?"off":"wait";
+    btn.setAttribute("aria-pressed",on);
+    btn.setAttribute("aria-label",on?t.musOn:t.musOff);
+    btn.title=on?t.musOn:t.musOff;
+    tip.hidden=on||muted;
+  }
+  function toggle(){
+    if(playing&&ctx&&ctx.state==="running"){muted=true;stop()}
+    else{muted=false;wake()}
+    try{localStorage.setItem(KEY,muted?"off":"on")}catch(e){}
+    look();
+  }
+  function chime(){
+    if(muted)return;
+    if(!ctx){wake();if(!ctx)return}
+    const t=ctx.currentTime+.05;
+    [79,84,88,91,96].forEach((m,i)=>bell(m,t+i*.11,.17-i*.015));
+    bell(100,t+.7,.06);
+  }
+  /* the very first tap, click or key anywhere starts the music */
+  const first=e=>{if(btn.contains(e.target))return;wake()};
+  ["pointerdown","touchend","click","keydown"].forEach(ev=>addEventListener(ev,first,true));
+  btn.addEventListener("click",toggle);
+  document.addEventListener("visibilitychange",()=>{if(!ctx)return;if(document.hidden)ctx.suspend().catch(()=>{});else if(playing||!muted)ctx.resume().catch(()=>{})});
+  return {wake,chime,look};
+})();
+
+function snap(){window.claude?.hot?.snapshot?.(()=>({lang:S.lang,mix:S.mix,opened:S.opened,wrap:S.wrap}))}
+
+box.addEventListener("click",openBox);
+$("again").addEventListener("click",again);
+$("share").addEventListener("click",share);
+$("story").addEventListener("click",story);
+$("close").addEventListener("click",closeStory);
+$("ov").addEventListener("click",e=>{if(e.target===$("ov"))closeStory()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)closeStory()});
+$("en").addEventListener("click",()=>lang("en"));
+$("th").addEventListener("click",()=>lang("th"));
+$("reset").addEventListener("click",()=>{S.opened=[];tags();save();snap()});
+addEventListener("claude:export",e=>e.detail.setRows("#tags",I.map((g,n)=>({Kind:T.en.cats[g[0]],Idea:g[1],"Tiny version":g[3]||"",Thai:g[2]}))));
+
+const start=d=>{
+  load();
+  if(d&&d.lang)S.lang=d.lang;
+  if(d&&["both","self","gift"].includes(d.mix))S.mix=d.mix;
+  if(d&&Array.isArray(d.opened))S.opened=d.opened.filter(n=>I[n]);
+  if(d&&typeof d.wrap==="number")S.wrap=d.wrap%W.length;
+  wrapBox();snow();garland();stars();mixBtns();lang(S.lang);
+  Music.wake();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
