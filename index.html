@@ -546,49 +546,65 @@ const Music=(()=>{
   /* gentle chords: Cmaj7, Am7, Fmaj7, G6 */
   const CH=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,64]];
   const MEL=[72,74,76,79,81,84,86,88];
+  /* v10: smooth sound on phones. Fewer notes at once, a light echo instead of a heavy reverb,
+     soft starts and ends on every note, and a limiter so loud moments never crackle. */
+  let voices=[];
   function build(){
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
     /* iPhone: play even when the ring switch is on silent */
     try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
-    ctx=new AC();
+    try{ctx=new AC({latencyHint:"playback"})}catch(e){ctx=new AC()}
     out=ctx.createGain();out.gain.value=0;
-    const comp=ctx.createDynamicsCompressor(),lp=ctx.createBiquadFilter();
-    lp.type="lowpass";lp.frequency.value=4500;
-    comp.threshold.value=-12;comp.knee.value=10;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
+    const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=4200;
+    const comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-18;comp.knee.value=8;comp.ratio.value=4;comp.attack.value=.02;comp.release.value=.4;
+    const lim=ctx.createDynamicsCompressor();
+    lim.threshold.value=-6;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.2;
+    const vol=ctx.createGain();vol.gain.value=.8;
     bus=ctx.createGain();
-    const len=Math.floor(ctx.sampleRate*4),ir=ctx.createBuffer(2,len,ctx.sampleRate);
-    for(let c=0;c<2;c++){const a=ir.getChannelData(c);for(let i=0;i<len;i++)a[i]=(Math.random()*2-1)*(1-i/len)**2.8}
-    const verb=ctx.createConvolver(),wet=ctx.createGain();verb.buffer=ir;wet.gain.value=.6;
-    bus.connect(lp);bus.connect(verb);verb.connect(wet);wet.connect(lp);
-    lp.connect(out);out.connect(comp);comp.connect(ctx.destination);
+    /* a light echo for a dreamy feel */
+    const dl=ctx.createDelay(1),fb=ctx.createGain(),dlp=ctx.createBiquadFilter(),wet=ctx.createGain();
+    dl.delayTime.value=.36;fb.gain.value=.28;dlp.type="lowpass";dlp.frequency.value=2400;wet.gain.value=.4;
+    bus.connect(lp);bus.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(wet);wet.connect(lp);
+    lp.connect(out);out.connect(comp);comp.connect(lim);lim.connect(vol);vol.connect(ctx.destination);
+    /* four soft pad voices that glide from chord to chord, made once */
+    voices=CH[0].map(m=>{
+      const g=ctx.createGain();g.gain.value=0;g.connect(bus);
+      const o1=ctx.createOscillator(),o2=ctx.createOscillator(),g2=ctx.createGain();
+      o1.type="sine";o2.type="sine";o1.frequency.value=hz(m);o2.frequency.value=hz(m)*2;g2.gain.value=.25;
+      o1.connect(g);o2.connect(g2);g2.connect(g);o1.start();o2.start();
+      return{g,o1,o2};
+    });
     ctx.onstatechange=()=>{if(ctx.state==="running"&&!muted&&!playing)begin();look()};
     return true;
   }
-  function tone(f,type,t,a,hold,rel,vol){
-    const o=ctx.createOscillator(),g=ctx.createGain();
-    o.type=type;o.frequency.value=f;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+a);
-    g.gain.setValueAtTime(vol,t+a+hold);g.gain.exponentialRampToValueAtTime(.0001,t+a+hold+rel);
-    o.connect(g);g.connect(bus);o.start(t);o.stop(t+a+hold+rel+.1);
-  }
   function bell(m,t,vol){
-    tone(hz(m),"sine",t,.006,0,2.6,vol);
-    tone(hz(m)*2,"sine",t,.004,0,1.2,vol*.22);
-    tone(hz(m)*4.01,"sine",t,.003,0,.5,vol*.06);
+    const f=hz(m),g=ctx.createGain(),o=ctx.createOscillator(),o2=ctx.createOscillator(),g2=ctx.createGain();
+    o.type="sine";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2;g2.gain.value=.2;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);
+    g.gain.setTargetAtTime(0,t+.012,.45);
+    o.connect(g);o2.connect(g2);g2.connect(g);g.connect(bus);
+    o.start(t);o2.start(t);o.stop(t+2.6);o2.stop(t+2.6);
   }
-  function pad(ch,t,dur){
-    ch.forEach(m=>{tone(hz(m),"sine",t,2.4,dur-2.4,3.2,.04);tone(hz(m)*1.003,"triangle",t,2.8,dur-2.8,3.2,.014);tone(hz(m)*2,"sine",t,2.8,dur-2.8,3.2,.014)});
+  function pad(ch,t){
+    voices.forEach((v,k)=>{
+      v.o1.frequency.setTargetAtTime(hz(ch[k]),t,.5);
+      v.o2.frequency.setTargetAtTime(hz(ch[k])*2,t,.5);
+      v.g.gain.setTargetAtTime(.06,t,1.2);
+      v.g.gain.setTargetAtTime(.038,t+4.5,1.6);
+    });
   }
   function plan(){
     while(next<ctx.currentTime+3){
       const ch=CH[bar%CH.length],dur=8;
-      pad(ch,next,dur);
+      pad(ch,next);
+      let n=0;
       for(let s=0;s<8;s++){
-        if(Math.random()<(s===0?.9:.42)){
+        if(n<3&&Math.random()<(s===0?.9:.3)){
           let i=MEL.indexOf(last);if(i<0)i=2;
           i=Math.max(0,Math.min(MEL.length-1,i+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));
-          last=MEL[i];
-          bell(last,next+s+(s?Math.random()*.08:0),.11+Math.random()*.05);
+          last=MEL[i];n++;
+          bell(last,next+s+(s?Math.random()*.08:0),.1+Math.random()*.04);
         }
       }
       next+=dur;bar++;
@@ -597,7 +613,7 @@ const Music=(()=>{
   function begin(){
     if(!ctx||ctx.state!=="running"||muted)return;
     playing=true;next=Math.max(next,ctx.currentTime+.1);
-    const g=out.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(1,t+3);
+    const g=out.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.85,t+3);
     plan();clearInterval(timer);timer=setInterval(plan,1000);look();
   }
   function stop(){
@@ -629,8 +645,8 @@ const Music=(()=>{
     if(muted)return;
     if(!ctx){wake();if(!ctx)return}
     const t=ctx.currentTime+.05;
-    [79,84,88,91,96].forEach((m,i)=>bell(m,t+i*.11,.17-i*.015));
-    bell(100,t+.7,.06);
+    [79,84,88,91,96].forEach((m,i)=>bell(m,t+i*.12,.13-i*.012));
+    bell(100,t+.75,.05);
   }
   /* the very first tap, click or key anywhere starts the music */
   const first=e=>{if(btn.contains(e.target))return;wake()};
